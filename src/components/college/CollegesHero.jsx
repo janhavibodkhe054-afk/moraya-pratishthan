@@ -77,17 +77,17 @@ export default function CollegesHero() {
             </span>
           </motion.div>
 
-          {/* HEADING */}
-          <motion.h1
-            {...reveal(0.1)}
-            className="text-[clamp(2.1rem,3.7vw,3.7rem)] font-black leading-[1.13] tracking-[-0.045em] text-[#17392E]"
-          >
-            {content.heading1}
+         {/* HEADING */}
+<motion.h1
+  {...reveal(0.1)}
+  className="text-[clamp(1.85rem,3vw,3rem)] font-black leading-[1.13] tracking-[-0.045em] text-[#17392E]"
+>
+  {content.heading1}
 
-            <span className="mt-1 block text-[#EF4444]">
-              {content.heading2}
-            </span>
-          </motion.h1>
+  <span className="mt-1 block text-[#EF4444]">
+    {content.heading2}
+  </span>
+</motion.h1>
 
           {/* DESCRIPTION */}
           <motion.p

@@ -15,7 +15,7 @@ const colleges = [
   {
     id: "01",
     image:
-      "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1400&q=85",
+      "/college1.jpeg",
     link: "/colleges/laxman-jagtap",
   },
   {
@@ -27,7 +27,7 @@ const colleges = [
   {
     id: "03",
     image:
-      "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1400&q=85",
+      "/moraya.jpeg",
     link: "/colleges/shri-morya",
   },
 ];

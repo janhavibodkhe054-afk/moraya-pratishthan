@@ -10,7 +10,7 @@ import {
 import { useLanguage } from "../../context/Languagecontext";
 
 // WhatsApp number with country code, without + or spaces
-const WHATSAPP_NUMBER = "919422036639";
+const WHATSAPP_NUMBER = "918805600369";
 
 const initialForm = {
   fullName: "",

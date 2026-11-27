@@ -17,7 +17,7 @@ const images = {
   main:
     "/20.webp",
   secondary:
-    "/logo.jpeg",
+    "/img.jpeg",
 };
 
 const content = {

@@ -41,7 +41,7 @@ import { useLanguage } from "../context/Languagecontext";
 // ==========================================
 
 const CONTACT = {
-  phone: "+91 94220 36639",
+  phone: "+91 88056 00369",
   email: "moryasamajikpratishthan@gmail.com",
   logo: "/logo.jpeg",
 };

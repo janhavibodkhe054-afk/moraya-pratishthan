@@ -100,7 +100,7 @@ const statIcons = [
 // WHATSAPP ENQUIRY
 // ==========================================
 
-const WHATSAPP_NUMBER = "919422036639";
+const WHATSAPP_NUMBER = "918805600369";
 
 const getWhatsAppLink = (isMarathi) => {
   const message = isMarathi

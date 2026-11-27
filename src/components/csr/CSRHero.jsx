@@ -166,7 +166,7 @@ export default function CSRHero() {
 
           {/* IMAGE */}
           <motion.img
-            src="/34.webp"
+            src="/img2.jpeg"
             alt="CSR partnerships and community empowerment"
             initial={{ scale: 1.08 }}
             animate={{ scale: 1 }}

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "../../context/Languagecontext";
 
-const WHATSAPP_NUMBER = "919422036639";
+const WHATSAPP_NUMBER = "918805600369";
 
 const COURSES = [
   
@@ -24,15 +24,6 @@ const COURSES = [
     title: "Diploma in Medical Laboratory Technology",
     description: "Diploma covering clinical pathology, biochemistry, microbiology, and hematology.",
     duration: "2 Years",
-    eligibility: "10th & 12th Pass",
-    category: "Laboratory",
-  },
-  
-  {
-    code: "MLT",
-    title: "Medical Laboratory Technician",
-    description: "Certificate in pathology lab techniques, blood banking and clinical sample analysis.",
-    duration: "1 Year + 3 Months Internship",
     eligibility: "10th & 12th Pass",
     category: "Laboratory",
   },
@@ -49,14 +40,6 @@ const COURSES = [
     title: "M.R.I Technician",
     description: "Specialised training in MRI machine operation, patient imaging and diagnostic centre workflows.",
     duration: "1 Year + 3 Months Internship",
-    eligibility: "10th & 12th Pass",
-    category: "Radiology",
-  },
-  {
-    code: "CT",
-    title: "C.T Scan Technician",
-    description: "Specialised training in CT scan machine operation, patient imaging and diagnostic procedures.",
-    duration: "1 Year",
     eligibility: "10th & 12th Pass",
     category: "Radiology",
   },
@@ -93,22 +76,17 @@ const COURSES = [
     eligibility: "12th Pass",
     category: "Specialised Healthcare",
   },
-  {
-    code: "RADIO_CERT",
-    title: "Certificate in Radiology Technician",
-    description: "Certificate in radiology techniques, X-ray imaging and diagnostic radiology procedures.",
-    duration: "1 Year",
-    eligibility: "10th & 12th Pass",
-    category: "Radiology",
-  },
-  {
-    code: "XRAY",
-    title: "X-Ray & Imaging Technician",
-    description: "Specialised training in X-ray imaging techniques and diagnostic centre workflows.",
-    duration: "1 Year + 3 Months Internship",
-    eligibility: "10th & 12th Pass",
-    category: "Radiology",
-  },
+  
+  {"code": "PROSTHETIC_CERT", "title": "Certificate – Prosthetic & Orthotic Technician", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Specialised Healthcare"},
+  {"code": "NURSING_CERT", "title": "Certificate – Nursing Care", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Specialised Healthcare"},
+  {"code": "DENTAL_CERT", "title": "Certificate – Dental Assistant Technician", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Specialised Healthcare"},
+  {"code": "GNM_ASSISTANT", "title": "Certificate – GNM Assistant", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Specialised Healthcare"},
+  {"code": "ICU_CERT", "title": "Certificate – ICU Technician", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Specialised Healthcare"},
+  {"code": "PSTT_CERT", "title": "Certificate – Pre-School Teachers Training", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Education"},
+  {"code": "CONSTRUCTION_CERT", "title": "Certificate – Construction Supervisor", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Construction"},
+  {"code": "DIALYSIS_CERT", "title": "Certificate – Dialysis Technician", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Specialised Healthcare"},
+  {"code": "PHYSIO_DIPLOMA", "title": "Diploma – Physiotherapist", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Specialised Healthcare"},
+  {"code": "DIALYSIS_DIPLOMA", "title": "Diploma – Dialysis Technology", "description": "", "duration": "Contact for Details", "eligibility": "Contact for Details", "category": "Specialised Healthcare"},
 ];
 
 const CATEGORIES = [
@@ -117,6 +95,8 @@ const CATEGORIES = [
   { id: "Radiology", en: "Radiology", mr: "रेडिओलॉजी" },
   { id: "Operation Theatre", en: "Operation Theatre", mr: "ऑपरेशन थिएटर" },
   { id: "Specialised Healthcare", en: "Specialised Healthcare", mr: "विशेष आरोग्यसेवा" },
+  { id: "Education", en: "Education", mr: "शिक्षण" },
+  { id: "Construction", en: "Construction", mr: "बांधकाम" },
 ];
 
 const EMPTY_FORM = {
@@ -164,7 +144,7 @@ function CourseCard({ course, number, onApply, content, reduceMotion }) {
         </h3>
 
         <p className="mt-3 flex-1 text-[13px] leading-[1.85] text-[#748278]">
-          {course.description}
+          {course.description || content.details}
         </p>
 
         <div className="mt-6 space-y-4 border-t border-[#EDF1ED] pt-5">
@@ -175,7 +155,7 @@ function CourseCard({ course, number, onApply, content, reduceMotion }) {
                 {content.duration}
               </p>
               <p className="mt-1 text-[13px] font-semibold leading-5 text-[#344C3B]">
-                {course.duration}
+                {course.duration === "Contact for Details" ? content.details : course.duration}
               </p>
             </div>
           </div>
@@ -187,7 +167,7 @@ function CourseCard({ course, number, onApply, content, reduceMotion }) {
                 {content.eligibility}
               </p>
               <p className="mt-1 text-[13px] font-semibold leading-5 text-[#344C3B]">
-                {course.eligibility}
+                {course.eligibility === "Contact for Details" ? content.details : course.eligibility}
               </p>
             </div>
           </div>
@@ -214,10 +194,11 @@ export default function AllCourses() {
   const content = isMarathi
     ? {
         eyebrow: "अभ्यासक्रम",
+        details: "अधिक माहितीसाठी संपर्क साधा",
         heading1: "तुमच्या भविष्यासाठी",
         heading2: "योग्य अभ्यासक्रम",
         description:
-          "तुमची आवड, शैक्षणिक पात्रता आणि करिअरची उद्दिष्टे लक्षात घेऊन आमच्या पॅरामेडिकल अभ्यासक्रमांमधून योग्य पर्याय निवडा.",
+          "तुमची आवड, शैक्षणिक पात्रता आणि करिअरची उद्दिष्टे लक्षात घेऊन आमच्या विविध कौशल्य विकास अभ्यासक्रमांमधून योग्य पर्याय निवडा.",
         available: "अभ्यासक्रम उपलब्ध",
         search: "अभ्यासक्रमाचे नाव किंवा कोड शोधा...",
         duration: "अभ्यासक्रमाचा कालावधी",
@@ -245,10 +226,11 @@ export default function AllCourses() {
       }
     : {
         eyebrow: "OUR PROGRAMS",
+        details: "Contact for Details",
         heading1: "Find the Right Course",
         heading2: "for Your Future",
         description:
-          "Discover our paramedical programs and choose the right learning path based on your interests, qualifications and career goals.",
+          "Discover our healthcare, education and construction programs and choose the right learning path based on your interests, qualifications and career goals.",
         available: "Courses Available",
         search: "Search by course name or code...",
         duration: "Course Duration",
@@ -289,7 +271,7 @@ export default function AllCourses() {
 
       const searchMatch =
         !query ||
-        `${course.code} ${course.title} ${course.description}`
+        `${course.code} ${course.title} ${course.description || content.details}`
           .toLowerCase()
           .includes(query);
 

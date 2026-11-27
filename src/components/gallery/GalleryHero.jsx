@@ -89,16 +89,16 @@ export default function GalleryHero() {
             <span className="h-[2px] w-7 bg-[#EF4444]" />
           </motion.div>
 
-          <motion.h1
-            {...reveal(0.1)}
-            className="text-[clamp(2.2rem,3.8vw,3.7rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#17392E]"
-          >
-            {content.heading1}
-            <br />
-            <span className="text-[#EF4444]">
-              {content.heading2}
-            </span>
-          </motion.h1>
+         <motion.h1
+  {...reveal(0.1)}
+  className="text-[clamp(1.9rem,3.2vw,3.1rem)] font-extrabold leading-[1.12] tracking-[-0.045em] text-[#17392E]"
+>
+  {content.heading1}
+  <br />
+  <span className="text-[#EF4444]">
+    {content.heading2}
+  </span>
+</motion.h1>
 
           <motion.p
             {...reveal(0.2)}

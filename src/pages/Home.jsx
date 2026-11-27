@@ -9,6 +9,7 @@ import InternationalExposureSection from '../components/home/InternationalExposu
 import FinalCTASection from '../components/home/FinalCTASection'
 import ClinicalExposureSection from '../components/home/ClinicalExposureSection'
 import InstitutionalQuoteSection from '../components/home/InstitutionalQuoteSection'
+import GovernmentPartners from '../components/home/GovernmentPartners'
 
 const Home = () => {
   return (
@@ -21,6 +22,7 @@ const Home = () => {
       <CoursesSection/>
       <ClinicalExposureSection/>
       <CSRPartnershipsSection/>
+      <GovernmentPartners/>
       <InternationalExposureSection/>
       <FinalCTASection/>
     </div>

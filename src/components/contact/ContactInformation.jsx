@@ -37,8 +37,8 @@ const offices = [
       "Loknete Aamdar Lakshman Jagtap Paramedical College, 3rd Floor, The New Millennium English Medium School & Junior College, Samarth Nagar, Opposite SBI Bank, New Sangvi, Pune, Maharashtra, India.",
     mrAddress:
       "लोकनेते आमदार लक्ष्मण जगताप पॅरामेडिकल कॉलेज, तिसरा मजला, द न्यू मिलेनियम इंग्लिश मीडियम स्कूल अँड ज्युनिअर कॉलेज, समर्थ नगर, एसबीआय बँकेसमोर, नवी सांगवी, पुणे, महाराष्ट्र, भारत.",
-    phone: "+91 77449 48000",
-    tel: "+917744948000",
+    phone: "+91 88056 00369",
+    tel: "+918805600369",
     mapQuery:
       "Loknete Aamdar Lakshman Jagtap Paramedical College New Sangvi Pune Maharashtra India",
   },

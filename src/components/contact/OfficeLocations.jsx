@@ -13,22 +13,40 @@ const offices = [
   {
     id: "registered",
     Icon: Building2,
+
     enTitle: "Registered Office",
     mrTitle: "नोंदणीकृत कार्यालय",
+
     enLocation: "Chinchwad Gaon, Pune",
     mrLocation: "चिंचवड गाव, पुणे",
+
     address:
       "Heritage Plaza, Wing No. 2, 2nd Floor, Pimpri Chinchwad Link Road, Opposite Morya Hospital, Chinchwad Gaon, Pune, Maharashtra, India",
+
+    mapUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.8031222551485!2d73.7832466!3d18.627923!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9b0085c2041%3A0xa8f2c396724c24a2!2sMorya%20Samajik%20Pratishthan%20.!5e0!3m2!1sen!2sin!4v1795763532982!5m2!1sen!2sin",
+
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=Morya+Samajik+Pratishthan+Chinchwad+Pune",
   },
   {
     id: "branch",
     Icon: GraduationCap,
+
     enTitle: "Branch Office",
     mrTitle: "शाखा कार्यालय",
+
     enLocation: "New Sangvi, Pune",
     mrLocation: "नवी सांगवी, पुणे",
+
     address:
       "Loknete Aamdar Lakshman Jagtap Paramedical College, 3rd Floor, The New Millennium English Medium School & Junior College, Samarth Nagar, Opposite SBI Bank, New Sangvi, Pune, Maharashtra, India",
+
+    mapUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.88509236258!2d73.81981499999999!3d18.579218500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b8b60d17e7bb%3A0x5d241c144afaf1d3!2sNew%20Millenium%20English%20Medium%20School!5e0!3m2!1sen!2sin!4v1795763729124!5m2!1sen!2sin",
+
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=New+Millenium+English+Medium+School+New+Sangvi+Pune",
   },
 ];
 
@@ -56,12 +74,24 @@ export default function OfficeLocations() {
       };
 
   const reveal = (delay = 0) => ({
-    initial: reduceMotion ? false : { opacity: 0, y: 18 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
+    initial: reduceMotion
+      ? false
+      : { opacity: 0, y: 18 },
+
+    whileInView: {
+      opacity: 1,
+      y: 0,
+    },
+
+    viewport: {
+      once: true,
+      amount: 0.15,
+    },
+
     transition: {
       duration: 0.6,
-      delay,
+      delay: reduceMotion ? 0 : delay,
+      ease: [0.22, 1, 0.36, 1],
     },
   });
 
@@ -71,101 +101,143 @@ export default function OfficeLocations() {
       className="bg-white py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        {/* HEADING */}
-        <motion.div {...reveal()} className="mb-8">
+
+        {/* SECTION HEADING */}
+
+        <motion.div
+          {...reveal()}
+          className="mb-8"
+        >
           <div className="mb-3 flex items-center gap-3">
+
             <span className="h-[2px] w-8 bg-[#EF4444]" />
 
             <span className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#006B2E]">
               {content.eyebrow}
             </span>
+
           </div>
 
           <h2 className="text-[clamp(1.85rem,2.7vw,2.65rem)] font-extrabold leading-[1.2] tracking-[-0.035em] text-[#17392E]">
+
             {content.heading1}{" "}
+
             <span className="text-[#EF4444]">
               {content.heading2}
             </span>
+
           </h2>
 
           <p className="mt-3 text-[14px] leading-[1.8] text-[#66746B]">
             {content.description}
           </p>
+
         </motion.div>
 
         {/* MAPS GRID */}
+
         <div className="grid gap-6 lg:grid-cols-2">
+
           {offices.map((office, index) => {
             const Icon = office.Icon;
-
-            const mapUrl =
-              "https://www.google.com/maps?q=" +
-              encodeURIComponent(office.address) +
-              "&output=embed";
-
-            const directionsUrl =
-              "https://www.google.com/maps/dir/?api=1&destination=" +
-              encodeURIComponent(office.address);
 
             return (
               <motion.article
                 key={office.id}
-                {...reveal(index * 0.1)}
+                {...reveal(index * 0.12)}
                 className="overflow-hidden rounded-[17px] border border-[#E1EAE3] bg-[#FAFCFA]"
               >
+
                 {/* OFFICE TITLE */}
+
                 <div className="flex items-center gap-3 p-5">
+
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E8F3EB] text-[#006B2E]">
-                    <Icon size={22} strokeWidth={1.7} />
+
+                    <Icon
+                      size={22}
+                      strokeWidth={1.7}
+                    />
+
                   </div>
 
                   <div>
+
                     <h3 className="text-[16px] font-extrabold text-[#17392E]">
-                      {isMarathi ? office.mrTitle : office.enTitle}
+
+                      {isMarathi
+                        ? office.mrTitle
+                        : office.enTitle}
+
                     </h3>
 
                     <p className="mt-1 flex items-center gap-1.5 text-[12px] text-[#66746B]">
-                      <MapPin size={13} />
+
+                      <MapPin
+                        size={13}
+                        className="shrink-0 text-[#EF4444]"
+                      />
+
                       {isMarathi
                         ? office.mrLocation
                         : office.enLocation}
+
                     </p>
+
                   </div>
+
                 </div>
 
-                {/* GOOGLE MAP */}
-                <div className="relative h-[260px] bg-[#E8EEE8] sm:h-[300px]">
+                {/* GOOGLE MAP - EXACT EMBED URL */}
+
+                <div className="relative h-[260px] overflow-hidden bg-[#E8EEE8] sm:h-[300px]">
+
                   <iframe
                     title={
-                      isMarathi ? office.mrTitle : office.enTitle
+                      isMarathi
+                        ? office.mrTitle
+                        : office.enTitle
                     }
-                    src={mapUrl}
+                    src={office.mapUrl}
                     width="100%"
                     height="100%"
                     style={{ border: 0 }}
                     loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
+                    referrerPolicy="strict-origin-when-cross-origin"
                     allowFullScreen
                     className="absolute inset-0 h-full w-full"
                   />
+
                 </div>
 
-                {/* DIRECTIONS */}
+                {/* GET DIRECTIONS */}
+
                 <div className="flex justify-end border-t border-[#E1EAE3] bg-white px-5 py-4">
+
                   <a
-                    href={directionsUrl}
+                    href={office.directionsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[12px] font-extrabold text-[#006B2E] transition-colors hover:text-[#EF4444]"
+                    className="group inline-flex items-center gap-2 text-[12px] font-extrabold text-[#006B2E] transition-colors duration-300 hover:text-[#EF4444]"
                   >
+
                     {content.directions}
-                    <ArrowUpRight size={16} />
+
+                    <ArrowUpRight
+                      size={16}
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+
                   </a>
+
                 </div>
+
               </motion.article>
             );
           })}
+
         </div>
+
       </div>
     </section>
   );
