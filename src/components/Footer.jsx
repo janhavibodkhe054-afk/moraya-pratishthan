@@ -14,7 +14,7 @@ import { useLanguage } from "../context/Languagecontext";
 
 // Replace these values with verified official details.
 const settings = {
-  logo: "/logo.jpeg",
+  logo: "/logo.webp",
 
   phone: "",
   email: "",
