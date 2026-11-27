@@ -11,9 +11,9 @@ import {
 import { useLanguage } from "../../context/Languagecontext";
 
 const images = {
-  main: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=85",
+  main: "/hero.webp",
   secondary:
-    "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=85",
+    "/55.webp",
 };
 
 export default function SuccessStoriesHero() {
