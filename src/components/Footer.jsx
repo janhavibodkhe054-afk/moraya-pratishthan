@@ -16,17 +16,6 @@ import {
 import { useLanguage } from "../context/Languagecontext";
 
 /* ==========================================
-   MORYA SAMAJIK PRATISHTHAN
-   UPDATED FOOTER
-
-   - Updated Website Pages
-   - English + Marathi Support
-   - Donate Button Added
-   - Existing Design Preserved
-   - Responsive Footer
-========================================== */
-
-/* ==========================================
    SETTINGS
 ========================================== */
 
@@ -35,7 +24,6 @@ const settings = {
 
   phone: "",
   email: "",
-  address: "Pune, Maharashtra, India",
 
   mapQuery: "Pune, Maharashtra, India",
 
@@ -52,8 +40,12 @@ const settings = {
 const translations = {
   en: {
     brand: "Morya Samajik Pratishthan",
+    brand1: "Morya Samajik",
+    brand2: "Pratishthan",
 
     established: "EST. 1995",
+
+    address: "Pune, Maharashtra, India",
 
     tagline:
       "Empowering People. Transforming Communities.",
@@ -86,14 +78,17 @@ const translations = {
       { label: "Stories", to: "/success-stories" },
       { label: "Gallery", to: "/gallery" },
       { label: "Contact", to: "/contact" },
-      
     ],
   },
 
   mr: {
     brand: "मोरया सामाजिक प्रतिष्ठान",
+    brand1: "मोरया सामाजिक",
+    brand2: "प्रतिष्ठान",
 
     established: "स्थापना १९९५",
+
+    address: "पुणे, महाराष्ट्र, भारत",
 
     tagline:
       "लोकांचे सक्षमीकरण. समाजाचे परिवर्तन.",
@@ -172,7 +167,9 @@ function SocialIcon({ type }) {
           height="20"
           rx="5"
         />
+
         <circle cx="12" cy="12" r="4" />
+
         <circle
           cx="18"
           cy="6"
@@ -194,6 +191,7 @@ function SocialIcon({ type }) {
           height="20"
           rx="2"
         />
+
         <path d="M7 10v7M7 7v.01M11 17v-7M11 13a3 3 0 0 1 6 0v4" />
       </svg>
     );
@@ -209,6 +207,7 @@ function SocialIcon({ type }) {
           height="14"
           rx="4"
         />
+
         <path d="m10 9 5 3-5 3V9z" />
       </svg>
     );
@@ -224,8 +223,9 @@ function SocialIcon({ type }) {
 export default function Footer() {
   const { language } = useLanguage();
 
-  const t =
-    translations[language === "mr" ? "mr" : "en"];
+  const isMarathi = language === "mr";
+
+  const t = translations[isMarathi ? "mr" : "en"];
 
   const socials = [
     {
@@ -256,17 +256,12 @@ export default function Footer() {
     encodeURIComponent(settings.mapQuery);
 
   return (
-    <footer
-      className="
-        relative isolate overflow-hidden
-        bg-[#19231F] text-white
-      "
-    >
-      {/* ==================================
-          DECORATIVE BACKGROUND
-      ================================== */}
+    <footer className="relative isolate overflow-hidden bg-[#19231F] text-white">
+
+      {/* DECORATIVE BACKGROUND */}
 
       <div className="pointer-events-none absolute inset-0">
+
         <div
           className="absolute inset-0 opacity-[0.025]"
           style={{
@@ -276,58 +271,22 @@ export default function Footer() {
           }}
         />
 
-        <div
-          className="
-            absolute -left-32 -top-32
-            h-[320px] w-[320px]
-            rounded-full
-            bg-[#EF4444]/[0.08]
-            blur-[100px]
-          "
-        />
+        <div className="absolute -left-32 -top-32 h-[320px] w-[320px] rounded-full bg-[#EF4444]/[0.08] blur-[100px]" />
 
-        <div
-          className="
-            absolute -bottom-32 right-0
-            h-[320px] w-[320px]
-            rounded-full
-            bg-[#006B2E]/[0.09]
-            blur-[100px]
-          "
-        />
+        <div className="absolute -bottom-32 right-0 h-[320px] w-[320px] rounded-full bg-[#006B2E]/[0.09] blur-[100px]" />
+
       </div>
 
       {/* TOP ACCENT */}
 
-      <div
-        className="
-          h-[3px]
-          bg-gradient-to-r
-          from-transparent
-          via-[#EF4444]
-          to-transparent
-        "
-      />
+      <div className="h-[3px] bg-gradient-to-r from-transparent via-[#EF4444] to-transparent" />
 
-      <div
-        className="
-          relative z-10 mx-auto
-          max-w-[1400px]
-          px-5 sm:px-8 lg:px-12
-        "
-      >
-        {/* ==================================
-            MAIN GRID
-        ================================== */}
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
 
-        <div
-          className="
-            grid gap-9 py-10
-            md:grid-cols-2
-            lg:grid-cols-[1fr_1.35fr_1.05fr]
-            lg:gap-12 lg:py-12
-          "
-        >
+        {/* MAIN GRID */}
+
+        <div className="grid gap-9 py-10 md:grid-cols-2 lg:grid-cols-[1fr_1.35fr_1.05fr] lg:gap-12 lg:py-12">
+
           {/* ==================================
               BRAND
           ================================== */}
@@ -338,113 +297,83 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
+
             <Link
               to="/"
               className="flex w-fit items-center gap-3"
             >
-              {/* Logo */}
-              <div
-                className="
-                  flex h-[68px] w-[68px]
-                  shrink-0 items-center
-                  justify-center
-                  overflow-hidden rounded-xl
-                  bg-white p-2
-                "
-              >
+
+              {/* LOGO */}
+
+              <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-2">
+
                 <img
                   src={settings.logo}
-                  alt="Morya Samajik Pratishthan Logo"
+                  alt={t.brand}
                   className="h-full w-full object-contain"
                 />
+
               </div>
 
-              {/* Brand Name */}
-              <div>
-                <h2
-                  className="
-                    text-[19px] font-black
-                    leading-[1.25]
-                    sm:text-[21px]
-                  "
-                >
-                  Morya Samajik
+              {/* DYNAMIC BRAND NAME */}
 
-                  <span
-                    className="
-                      block text-[#FF8585]
-                    "
-                  >
-                    Pratishthan
+              <div>
+
+                <h2 className="text-[19px] font-black leading-[1.25] sm:text-[21px]">
+
+                  {t.brand1}
+
+                  <span className="block text-[#FF8585]">
+                    {t.brand2}
                   </span>
+
                 </h2>
 
-                <span
-                  className="
-                    mt-1 block
-                    text-[10px]
-                    font-bold
-                    tracking-[0.14em]
-                    text-white/45
-                  "
-                >
+                <span className="mt-1 block text-[10px] font-bold tracking-[0.14em] text-white/45">
                   {t.established}
                 </span>
+
               </div>
+
             </Link>
 
-            {/* Description */}
-            <p
-              className="
-                mt-5 max-w-[330px]
-                text-[14px]
-                leading-[1.8]
-                text-white/60
-              "
-            >
+            {/* DESCRIPTION */}
+
+            <p className="mt-5 max-w-[330px] text-[14px] leading-[1.8] text-white/60">
               {t.description}
             </p>
 
-            {/* Social Media */}
+            {/* SOCIAL MEDIA */}
+
             <div className="mt-5">
-              <p
-                className="
-                  mb-3 text-[11px]
-                  font-bold uppercase
-                  tracking-[0.12em]
-                  text-white/60
-                "
-              >
+
+              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-white/60">
                 {t.social}
               </p>
 
               <div className="flex flex-wrap gap-2">
+
                 {socials.map((social) => (
+
                   <a
                     key={social.type}
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.type}
-                    className="
-                      flex h-10 w-10
-                      items-center justify-center
-                      rounded-xl
-                      border border-white/15
-                      bg-white/[0.05]
-                      text-white/70
-                      transition-all duration-300
-                      hover:-translate-y-1
-                      hover:border-[#EF4444]
-                      hover:bg-[#EF4444]
-                      hover:text-white
-                    "
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] text-white/70 transition-all duration-300 hover:-translate-y-1 hover:border-[#EF4444] hover:bg-[#EF4444] hover:text-white"
                   >
+
                     <SocialIcon type={social.type} />
+
                   </a>
+
                 ))}
+
               </div>
+
             </div>
+
           </motion.div>
 
           {/* ==================================
@@ -460,107 +389,62 @@ export default function Footer() {
               delay: 0.08,
             }}
           >
-            <h3
-              className="
-                mb-5 flex items-center
-                gap-3 text-[15px]
-                font-extrabold
-              "
-            >
-              <span
-                className="
-                  h-[3px] w-7
-                  bg-[#EF4444]
-                "
-              />
+
+            <h3 className="mb-5 flex items-center gap-3 text-[15px] font-extrabold">
+
+              <span className="h-[3px] w-7 bg-[#EF4444]" />
 
               {t.pages}
+
             </h3>
 
-            {/* Updated Pages */}
-            <ul
-              className="
-                grid grid-cols-2
-                gap-x-4 gap-y-3
-                sm:gap-x-7
-              "
-            >
+            {/* NAVIGATION LINKS */}
+
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-3 sm:gap-x-7">
+
               {t.links.map((item) => (
+
                 <li key={item.to}>
+
                   <Link
                     to={item.to}
-                    className="
-                      group inline-flex
-                      items-start gap-1.5
-                      text-[13px]
-                      font-medium
-                      leading-[1.5]
-                      text-white/60
-                      transition-colors
-                      hover:text-white
-                      sm:text-[14px]
-                    "
+                    className="group inline-flex items-start gap-1.5 text-[13px] font-medium leading-[1.5] text-white/60 transition-colors hover:text-white sm:text-[14px]"
                   >
-                    <span
-                      className="
-                        mt-[7px]
-                        h-[4px] w-[4px]
-                        shrink-0
-                        rounded-full
-                        bg-[#EF4444]
-                        opacity-0
-                        transition-opacity
-                        group-hover:opacity-100
-                      "
-                    />
 
-                    <span
-                      className="
-                        transition-transform
-                        group-hover:translate-x-0.5
-                      "
-                    >
+                    <span className="mt-[7px] h-[4px] w-[4px] shrink-0 rounded-full bg-[#EF4444] opacity-0 transition-opacity group-hover:opacity-100" />
+
+                    <span className="transition-transform group-hover:translate-x-0.5">
+
                       {item.label}
+
                     </span>
+
                   </Link>
+
                 </li>
+
               ))}
+
             </ul>
 
             {/* DONATE BUTTON */}
+
             <Link
               to="/donate"
-              className="
-                group mt-7 inline-flex
-                items-center gap-2.5
-                rounded-xl
-                border border-[#EF4444]/45
-                bg-[#EF4444]/10
-                px-5 py-3
-                text-[13px]
-                font-bold
-                text-[#FF9999]
-                transition-all duration-300
-                hover:-translate-y-0.5
-                hover:border-[#EF4444]
-                hover:bg-[#EF4444]
-                hover:text-white
-              "
+              className="group mt-7 inline-flex items-center gap-2.5 rounded-xl border border-[#EF4444]/45 bg-[#EF4444]/10 px-5 py-3 text-[13px] font-bold text-[#FF9999] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#EF4444] hover:bg-[#EF4444] hover:text-white"
             >
+
               <HeartHandshake size={17} />
 
               {t.donate}
 
               <ArrowUpRight
                 size={16}
-                className="
-                  transition-transform
-                  duration-300
-                  group-hover:translate-x-0.5
-                  group-hover:-translate-y-0.5
-                "
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
+
             </Link>
+
           </motion.div>
 
           {/* ==================================
@@ -577,158 +461,133 @@ export default function Footer() {
             }}
             className="md:col-span-2 lg:col-span-1"
           >
-            <h3
-              className="
-                mb-5 flex items-center
-                gap-3
-                text-[15px]
-                font-extrabold
-              "
-            >
+
+            <h3 className="mb-5 flex items-center gap-3 text-[15px] font-extrabold">
+
               <span className="h-[3px] w-7 bg-[#EF4444]" />
 
               {t.contact}
+
             </h3>
 
-            {/* Contact Details */}
+            {/* CONTACT DETAILS */}
+
             <div className="space-y-3.5">
+
+              {/* DYNAMIC ADDRESS */}
+
               <div className="flex items-start gap-3">
+
                 <MapPin
                   size={18}
-                  className="
-                    mt-0.5 shrink-0
-                    text-[#FF8585]
-                  "
+                  className="mt-0.5 shrink-0 text-[#FF8585]"
                 />
 
-                <span
-                  className="
-                    text-[13px]
-                    leading-[1.6]
-                    text-white/65
-                    sm:text-[14px]
-                  "
-                >
-                  {settings.address}
+                <span className="text-[13px] leading-[1.6] text-white/65 sm:text-[14px]">
+
+                  {t.address}
+
                 </span>
+
               </div>
 
+              {/* PHONE */}
+
               {settings.phone && (
+
                 <a
                   href={`tel:${settings.phone.replace(
                     /[^+\d]/g,
                     ""
                   )}`}
-                  className="
-                    flex items-center gap-3
-                    text-[14px]
-                    text-white/65
-                    transition-colors
-                    hover:text-white
-                  "
+                  className="flex items-center gap-3 text-[14px] text-white/65 transition-colors hover:text-white"
                 >
+
                   <Phone
                     size={18}
                     className="shrink-0 text-[#FF8585]"
                   />
 
                   {settings.phone}
+
                 </a>
+
               )}
 
+              {/* EMAIL */}
+
               {settings.email && (
+
                 <a
                   href={`mailto:${settings.email}`}
-                  className="
-                    flex items-center gap-3
-                    break-all
-                    text-[14px]
-                    text-white/65
-                    transition-colors
-                    hover:text-white
-                  "
+                  className="flex items-center gap-3 break-all text-[14px] text-white/65 transition-colors hover:text-white"
                 >
+
                   <Mail
                     size={18}
                     className="shrink-0 text-[#FF8585]"
                   />
 
                   {settings.email}
+
                 </a>
+
               )}
+
             </div>
 
-            {/* MAP */}
-            <div
-              className="
-                mt-5 overflow-hidden
-                rounded-xl
-                border border-white/15
-                bg-white/[0.05]
-                p-[4px]
-              "
-            >
+            {/* GOOGLE MAP */}
+
+            <div className="mt-5 overflow-hidden rounded-xl border border-white/15 bg-white/[0.05] p-[4px]">
+
               <iframe
-                title="Morya Samajik Pratishthan Map"
+                title={t.brand}
                 src={mapUrl}
                 loading="lazy"
                 height="115"
-                className="
-                  block w-full
-                  rounded-lg border-0
-                "
+                className="block w-full rounded-lg border-0"
                 referrerPolicy="no-referrer-when-downgrade"
               />
+
             </div>
+
+            {/* GET DIRECTIONS */}
 
             <a
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="
-                mt-3 inline-flex
-                items-center gap-2
-                text-[12px]
-                font-bold
-                text-[#FF9292]
-                transition-colors
-                hover:text-white
-              "
+              className="mt-3 inline-flex items-center gap-2 text-[12px] font-bold text-[#FF9292] transition-colors hover:text-white"
             >
+
               <Navigation size={14} />
 
               {t.directions}
 
               <ArrowUpRight size={15} />
+
             </a>
+
           </motion.div>
+
         </div>
 
         {/* ==================================
             COPYRIGHT
         ================================== */}
 
-        <div
-          className="
-            flex flex-col gap-3
-            border-t border-white/10
-            py-5
-            sm:flex-row
-            sm:items-center
-            sm:justify-between
-          "
-        >
-          <p
-            className="
-              text-[12px]
-              text-white/45
-            "
-          >
-            © {new Date().getFullYear()} Morya Samajik
-            Pratishthan. {t.rights}
+        <div className="flex flex-col gap-3 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between">
+
+          {/* DYNAMIC COPYRIGHT */}
+
+          <p className="text-[12px] text-white/45">
+
+            © {new Date().getFullYear()} {t.brand}. {t.rights}
+
           </p>
 
-          {/* Back To Top */}
+          {/* BACK TO TOP */}
+
           <button
             type="button"
             onClick={() =>
@@ -737,34 +596,23 @@ export default function Footer() {
                 behavior: "smooth",
               })
             }
-            className="
-              group inline-flex
-              w-fit items-center gap-2
-              text-[12px]
-              font-bold
-              text-white/60
-              transition-colors
-              hover:text-white
-            "
+            className="group inline-flex w-fit items-center gap-2 text-[12px] font-bold text-white/60 transition-colors hover:text-white"
           >
+
             {t.top}
 
-            <span
-              className="
-                flex h-8 w-8
-                items-center justify-center
-                rounded-full
-                border border-white/20
-                transition-all
-                group-hover:border-[#EF4444]
-                group-hover:bg-[#EF4444]
-              "
-            >
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 transition-all group-hover:border-[#EF4444] group-hover:bg-[#EF4444]">
+
               <ArrowUp size={15} />
+
             </span>
+
           </button>
+
         </div>
+
       </div>
+
     </footer>
   );
 }

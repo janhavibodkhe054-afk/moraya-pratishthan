@@ -27,7 +27,7 @@ const colleges = [
   },
   {
     id: "02",
-    logo: "/college2.webp",
+    logo: "/moraya.jpeg",
     en: {
       name: "Kailasabhau Chandgude Paramedical College",
       description:

@@ -21,7 +21,7 @@ const colleges = [
   {
     id: "02",
     image:
-      "https://images.unsplash.com/photo-1523050854058-8df90110c9f9?auto=format&fit=crop&w=1400&q=85",
+      "moraya.jpeg",
     link: "/colleges/kailasabhau-chandgude",
   },
   {
