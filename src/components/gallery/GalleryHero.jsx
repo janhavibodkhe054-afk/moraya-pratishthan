@@ -12,7 +12,7 @@ import {
 import { useLanguage } from "../../context/Languagecontext";
 
 const photos = {
-  main: "/logo.jpeg",
+  main: "/88.jpeg",
   top: "40.webp",
   bottom: "51.webp",
 };

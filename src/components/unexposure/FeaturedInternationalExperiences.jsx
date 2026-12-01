@@ -294,13 +294,20 @@ export default function InternationalEngagements() {
             </span>
           </div>
 
-          <h2 className="text-[34px] font-black leading-[1.14] tracking-tight text-[#17392E] sm:text-[46px] lg:text-[53px]">
-            {t.heading1}
-            <br />
-            <span className="text-[#EF6666]">
-              {t.heading2}
-            </span>
-          </h2>
+          <h2
+  lang={isMarathi ? "mr" : "en"}
+  className={`font-black text-[#17392E] ${
+    isMarathi
+      ? "text-[30px] leading-[1.55] tracking-normal sm:text-[40px] lg:text-[48px]"
+      : "text-[34px] leading-[1.14] tracking-tight sm:text-[46px] lg:text-[53px]"
+  }`}
+>
+  {t.heading1}
+
+  <span className="block text-[#EF6666]">
+    {t.heading2}
+  </span>
+</h2>
 
           <p className="mt-5 max-w-[700px] text-[14px] leading-[1.9] text-[#68766D] sm:text-[16px]">
             {t.subtitle}

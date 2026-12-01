@@ -20,7 +20,6 @@ import {
   ChevronRight,
   ZoomIn,
   Images,
-  Award,
 } from "lucide-react";
 
 // ======================================
@@ -31,7 +30,7 @@ import {
 // New Images: 56.jpeg to 122.jpeg
 
 const galleryImages = Array.from(
-  { length: 122 },
+  { length: 123 },
   (_, index) => {
     const imageNumber = index + 1;
 
@@ -49,29 +48,11 @@ const galleryImages = Array.from(
 );
 
 // ======================================
-// CERTIFICATES - EXISTING 71 IMAGES
-// ======================================
-
-const CERTIFICATE_COUNT = 71;
-
-const certificateImages = Array.from(
-  { length: CERTIFICATE_COUNT },
-  (_, index) => ({
-    id: index + 1,
-    src: `/${index + 1}.png`,
-    alt: `Morya Samajik Pratishthan Certificate ${index + 1}`,
-  })
-);
-
-// ======================================
 // GALLERY COMPONENT
 // ======================================
 
 export default function GallerySection() {
   const reduceMotion = useReducedMotion();
-
-  const [activeTab, setActiveTab] =
-    useState("gallery");
 
   const [selectedIndex, setSelectedIndex] =
     useState(null);
@@ -80,24 +61,12 @@ export default function GallerySection() {
 
   const previousFocusRef = useRef(null);
 
-  const activeImages =
-    activeTab === "gallery"
-      ? galleryImages
-      : certificateImages;
-
   const selectedImage =
     selectedIndex === null
       ? null
-      : activeImages[selectedIndex] || null;
+      : galleryImages[selectedIndex] || null;
 
-  // ======================================
-  // TAB SWITCH
-  // ======================================
-
-  const changeTab = (tab) => {
-    setSelectedIndex(null);
-    setActiveTab(tab);
-  };
+  const isLightboxOpen = selectedIndex !== null;
 
   // ======================================
   // LIGHTBOX CONTROLS
@@ -116,39 +85,29 @@ export default function GallerySection() {
 
   const nextImage = useCallback(() => {
     setSelectedIndex((prev) => {
-      if (
-        prev === null ||
-        activeImages.length === 0
-      ) {
-        return null;
-      }
+      if (prev === null) return null;
 
-      return (prev + 1) % activeImages.length;
+      return (prev + 1) % galleryImages.length;
     });
-  }, [activeImages.length]);
+  }, []);
 
   const previousImage = useCallback(() => {
     setSelectedIndex((prev) => {
-      if (
-        prev === null ||
-        activeImages.length === 0
-      ) {
-        return null;
-      }
+      if (prev === null) return null;
 
       return (
-        (prev - 1 + activeImages.length) %
-        activeImages.length
+        (prev - 1 + galleryImages.length) %
+        galleryImages.length
       );
     });
-  }, [activeImages.length]);
+  }, []);
 
   // ======================================
   // KEYBOARD + SCROLL LOCK
   // ======================================
 
   useEffect(() => {
-    if (selectedIndex === null) return;
+    if (!isLightboxOpen) return;
 
     const previousOverflow =
       document.body.style.overflow;
@@ -194,7 +153,6 @@ export default function GallerySection() {
         ) {
           event.preventDefault();
           last.focus();
-
         } else if (
           !event.shiftKey &&
           document.activeElement === last
@@ -220,7 +178,7 @@ export default function GallerySection() {
       );
     };
   }, [
-    selectedIndex,
+    isLightboxOpen,
     closeLightbox,
     nextImage,
     previousImage,
@@ -236,26 +194,8 @@ export default function GallerySection() {
     }
   }, [selectedIndex]);
 
-  // ======================================
-  // GALLERY TABS
-  // ======================================
-
-  const tabs = [
-    {
-      id: "gallery",
-      label: "Photo Gallery",
-      icon: Images,
-    },
-    {
-      id: "certificates",
-      label: "Certificates",
-      icon: Award,
-    },
-  ];
-
   return (
     <>
-
       {/* ======================================
           GALLERY SECTION
       ====================================== */}
@@ -264,7 +204,6 @@ export default function GallerySection() {
         id="gallery-grid"
         className="relative isolate min-h-[350px] overflow-hidden bg-[#101614] py-10 sm:py-12"
       >
-
         {/* BACKGROUND */}
 
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#15211B] via-[#101614] to-[#0B110E]" />
@@ -276,258 +215,113 @@ export default function GallerySection() {
         <div className="relative z-10 mx-auto max-w-[1500px] px-3 sm:px-5 lg:px-8">
 
           {/* ======================================
-              PREMIUM TABS
+              GALLERY HEADING
           ====================================== */}
 
-          <div className="mb-9 flex justify-center sm:mb-11">
+          <motion.div
+            initial={
+              reduceMotion
+                ? false
+                : { opacity: 0, y: 15 }
+            }
+            whileInView={{
+              opacity: 1,
+              y: 0,
+            }}
+            viewport={{ once: true }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.5,
+            }}
+            className="mb-8 flex justify-center sm:mb-10"
+          >
+            <div className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#EF4444] px-7 py-3.5 text-[14px] font-bold text-white shadow-[0_6px_20px_rgba(239,68,68,0.22)]">
 
-            <div
-              role="tablist"
-              aria-label="Gallery categories"
-              className="inline-flex w-full max-w-[440px] items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.06] p-1.5 sm:w-auto"
-            >
+              <Images size={19} />
 
-              {tabs.map((tab) => {
-
-                const Icon = tab.icon;
-
-                const isActive =
-                  activeTab === tab.id;
-
-                return (
-
-                  <button
-                    key={tab.id}
-
-                    id={`gallery-tab-${tab.id}`}
-
-                    type="button"
-
-                    role="tab"
-
-                    aria-selected={isActive}
-
-                    aria-controls="gallery-tab-panel"
-
-                    onClick={() =>
-                      changeTab(tab.id)
-                    }
-
-                    className={`relative flex flex-1 items-center justify-center gap-2.5 rounded-xl px-5 py-3.5 text-[13px] font-bold transition-colors duration-300 sm:flex-none sm:px-8 sm:text-[14px] ${
-                      isActive
-                        ? "text-white"
-                        : "text-white/55 hover:text-white"
-                    }`}
-                  >
-
-                    {isActive && (
-
-                      <motion.span
-                        layoutId="gallery-active-tab"
-
-                        transition={{
-                          type: "spring",
-                          stiffness: 350,
-                          damping: 30,
-                        }}
-
-                        className="absolute inset-0 rounded-xl bg-[#EF4444] shadow-[0_6px_20px_rgba(239,68,68,0.22)]"
-                      />
-
-                    )}
-
-                    <Icon
-                      size={19}
-                      className="relative z-10 shrink-0"
-                    />
-
-                    <span className="relative z-10 whitespace-nowrap">
-
-                      {tab.label}
-
-                    </span>
-
-                  </button>
-
-                );
-
-              })}
+              <span>Photo Gallery</span>
 
             </div>
-
-          </div>
+          </motion.div>
 
           {/* ======================================
-              TAB CONTENT
+              MASONRY PHOTO GALLERY
           ====================================== */}
 
-          <div
-            id="gallery-tab-panel"
+          <div className="columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3 xl:columns-4">
 
-            role="tabpanel"
+            {galleryImages.map((image, index) => (
 
-            aria-labelledby={`gallery-tab-${activeTab}`}
-          >
-
-            <AnimatePresence mode="wait">
-
-              <motion.div
-                key={activeTab}
+              <motion.button
+                key={image.id}
+                type="button"
 
                 initial={
                   reduceMotion
                     ? false
-                    : { opacity: 0, y: 16 }
+                    : {
+                        opacity: 0,
+                        y: 16,
+                      }
                 }
 
-                animate={{
+                whileInView={{
                   opacity: 1,
                   y: 0,
                 }}
 
-                exit={
-                  reduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: -10 }
-                }
+                viewport={{
+                  once: true,
+                  amount: 0.1,
+                }}
 
                 transition={{
-                  duration: 0.3,
+                  duration: reduceMotion ? 0 : 0.45,
+
+                  delay: reduceMotion
+                    ? 0
+                    : Math.min(index * 0.025, 0.15),
                 }}
+
+                onClick={() => openLightbox(index)}
+
+                aria-label={`Open ${image.alt}`}
+
+                className="group relative mb-3 block w-full break-inside-avoid overflow-hidden rounded-xl border border-white/10 bg-[#1C2721] text-left transition-all duration-300 hover:border-white/30 sm:mb-4"
               >
 
-                {activeImages.length > 0 ? (
+                {/* GALLERY IMAGE */}
 
-                  <div
-                    className={
-                      activeTab === "gallery"
+                <img
+                  src={image.src}
 
-                        ? "columns-1 gap-3 sm:columns-2 sm:gap-4 lg:columns-3 xl:columns-4"
+                  alt={image.alt}
 
-                        : "grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-                    }
-                  >
+                  loading={
+                    index < 4
+                      ? "eager"
+                      : "lazy"
+                  }
 
-                    {activeImages.map(
-                      (image, index) => (
+                  decoding="async"
 
-                        <motion.button
-                          key={`${activeTab}-${image.id}`}
+                  className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.025]"
+                />
 
-                          type="button"
+                {/* HOVER OVERLAY */}
 
-                          initial={
-                            reduceMotion
-                              ? false
-                              : {
-                                  opacity: 0,
-                                  y: 16,
-                                }
-                          }
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/35 group-hover:opacity-100">
 
-                          whileInView={{
-                            opacity: 1,
-                            y: 0,
-                          }}
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md">
 
-                          viewport={{
-                            once: true,
-                            amount: 0.1,
-                          }}
+                    <ZoomIn size={21} />
 
-                          transition={{
-                            duration: 0.45,
+                  </span>
 
-                            delay: Math.min(
-                              index * 0.025,
-                              0.15
-                            ),
-                          }}
+                </div>
 
-                          onClick={() =>
-                            openLightbox(index)
-                          }
+              </motion.button>
 
-                          aria-label={`Open ${image.alt}`}
-
-                          className={`group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-[#1C2721] text-left transition-all duration-300 hover:border-white/30 ${
-                            activeTab === "gallery"
-                              ? "mb-3 break-inside-avoid sm:mb-4"
-                              : "p-2.5"
-                          }`}
-                        >
-
-                          {/* GALLERY IMAGE */}
-
-                          <img
-                            src={image.src}
-
-                            alt={image.alt}
-
-                            loading={
-                              index < 4
-                                ? "eager"
-                                : "lazy"
-                            }
-
-                            decoding="async"
-
-                            className={
-                              activeTab === "gallery"
-
-                                ? "block h-auto w-full transition-transform duration-500 group-hover:scale-[1.025]"
-
-                                : "block h-auto max-h-[430px] w-full object-contain transition-transform duration-500 group-hover:scale-[1.015]"
-                            }
-                          />
-
-                          {/* HOVER OVERLAY */}
-
-                          <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/35 group-hover:opacity-100">
-
-                            <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md">
-
-                              <ZoomIn size={21} />
-
-                            </span>
-
-                          </div>
-
-                        </motion.button>
-
-                      )
-                    )}
-
-                  </div>
-
-                ) : (
-
-                  <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.03] px-6 text-center">
-
-                    <Award
-                      size={38}
-                      className="mb-4 text-[#EF4444]"
-                    />
-
-                    <h3 className="text-[20px] font-bold text-white">
-
-                      Certificates
-
-                    </h3>
-
-                    <p className="mt-2 text-[14px] text-white/50">
-
-                      Certificate images will appear here.
-
-                    </p>
-
-                  </div>
-
-                )}
-
-              </motion.div>
-
-            </AnimatePresence>
+            ))}
 
           </div>
 
@@ -557,7 +351,7 @@ export default function GallerySection() {
                 exit={{ opacity: 0 }}
 
                 transition={{
-                  duration: 0.2,
+                  duration: reduceMotion ? 0 : 0.2,
                 }}
 
                 role="dialog"
@@ -582,7 +376,6 @@ export default function GallerySection() {
 
                   onClick={(event) => {
                     event.stopPropagation();
-
                     closeLightbox();
                   }}
 
@@ -606,7 +399,6 @@ export default function GallerySection() {
 
                   onClick={(event) => {
                     event.stopPropagation();
-
                     previousImage();
                   }}
 
@@ -626,7 +418,7 @@ export default function GallerySection() {
                 <AnimatePresence mode="wait">
 
                   <motion.img
-                    key={`${activeTab}-${selectedImage.id}`}
+                    key={selectedImage.id}
 
                     src={selectedImage.src}
 
@@ -648,11 +440,11 @@ export default function GallerySection() {
 
                     exit={{
                       opacity: 0,
-                      scale: 0.98,
+                      scale: reduceMotion ? 1 : 0.98,
                     }}
 
                     transition={{
-                      duration: 0.25,
+                      duration: reduceMotion ? 0 : 0.25,
                     }}
 
                     onClick={(event) =>
@@ -675,7 +467,6 @@ export default function GallerySection() {
 
                   onClick={(event) => {
                     event.stopPropagation();
-
                     nextImage();
                   }}
 
@@ -697,12 +488,10 @@ export default function GallerySection() {
                   {selectedIndex + 1}
 
                   <span className="mx-2 text-white/40">
-
                     /
-
                   </span>
 
-                  {activeImages.length}
+                  {galleryImages.length}
 
                 </div>
 

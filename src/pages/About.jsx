@@ -7,6 +7,7 @@ import OurJourney from '../components/about/OurJourney'
 import RegistrationsRecognition from '../components/about/RegistrationsRecognition'
 import AboutCTA from '../components/about/AboutCTA'
 import Leadership from '../components/about/Leadership'
+import Certifications from '../components/about/Certifications'
 
 const About = () => {
   return (
@@ -17,6 +18,7 @@ const About = () => {
       <Leadership/>
       <CoreValues/>
       <OurJourney/>
+      {/* <Certifications/> */}
       <RegistrationsRecognition/>
       <AboutCTA/>
     </div>

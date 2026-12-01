@@ -28,22 +28,6 @@ const COURSES = [
     category: "Laboratory",
   },
   {
-    code: "DRADIO",
-    title: "Diploma in Radiology",
-    description: "Master radiographic & ultrasonography imaging, patient positioning, and radiation safety protocols.",
-    duration: "2 Years + 3 Months Internship",
-    eligibility: "12th Pass",
-    category: "Radiology",
-  },
-  {
-    code: "MRI",
-    title: "M.R.I Technician",
-    description: "Specialised training in MRI machine operation, patient imaging and diagnostic centre workflows.",
-    duration: "1 Year + 3 Months Internship",
-    eligibility: "10th & 12th Pass",
-    category: "Radiology",
-  },
-  {
     code: "OT_CERT",
     title: "Operation Theatre Certificate",
     description: "Certificate in operation theatre techniques, surgical assistance, and sterilization.",

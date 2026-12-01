@@ -1,13 +1,19 @@
 
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
+
 import {
   Building2,
   GraduationCap,
   ArrowUpRight,
   MapPin,
 } from "lucide-react";
+
 import { useLanguage } from "../../context/Languagecontext";
+
+// ==========================================
+// OFFICE LOCATIONS
+// ==========================================
 
 const offices = [
   {
@@ -29,49 +35,72 @@ const offices = [
     directionsUrl:
       "https://www.google.com/maps/dir/?api=1&destination=Morya+Samajik+Pratishthan+Chinchwad+Pune",
   },
-  {
-    id: "branch",
-    Icon: GraduationCap,
 
-    enTitle: "Branch Office",
-    mrTitle: "शाखा कार्यालय",
+  // ==========================================
+  // UPDATED SECOND OFFICE LOCATION
+  // ==========================================
 
-    enLocation: "New Sangvi, Pune",
-    mrLocation: "नवी सांगवी, पुणे",
+{
+  id: "branch",
+  Icon: GraduationCap,
 
-    address:
-      "Loknete Aamdar Lakshman Jagtap Paramedical College, 3rd Floor, The New Millennium English Medium School & Junior College, Samarth Nagar, Opposite SBI Bank, New Sangvi, Pune, Maharashtra, India",
+  enTitle: "Branch Office",
+  mrTitle: "शाखा कार्यालय",
 
-    mapUrl:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.88509236258!2d73.81981499999999!3d18.579218500000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b8b60d17e7bb%3A0x5d241c144afaf1d3!2sNew%20Millenium%20English%20Medium%20School!5e0!3m2!1sen!2sin!4v1795763729124!5m2!1sen!2sin",
+  enLocation: "New Sangvi, Pune",
+  mrLocation: "नवी सांगवी, पुणे",
 
-    directionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=New+Millenium+English+Medium+School+New+Sangvi+Pune",
-  },
+  address:
+    "Loknete Aamdar Lakshman Jagtap Paramedical College, 3rd Floor, The New Millennium English Medium School & Junior College, Samarth Nagar, Opposite SBI Bank, New Sangvi, Pune, Maharashtra, India",
+
+  mapUrl:
+    "https://maps.google.com/maps?q=New+Millenium+English+Medium+School,+New+Sangvi,+Pune&ll=18.5790391,73.8198757&z=18&output=embed",
+
+  directionsUrl:
+    "https://www.google.com/maps/dir/?api=1&destination=18.5790391%2C73.8198757",
+},
 ];
+
+// ==========================================
+// OFFICE LOCATIONS COMPONENT
+// ==========================================
 
 export default function OfficeLocations() {
   const { language } = useLanguage();
+
   const isMarathi = language === "mr";
+
   const reduceMotion = useReducedMotion();
 
   const content = isMarathi
     ? {
         eyebrow: "आमची कार्यालये",
+
         heading1: "आमच्या कार्यालयांना",
+
         heading2: "भेट द्या.",
+
         description:
           "आमच्या नोंदणीकृत कार्यालयाचे आणि शाखा कार्यालयाचे स्थान नकाशावर पाहा.",
+
         directions: "Google Maps वर दिशा पाहा",
       }
     : {
         eyebrow: "FIND OUR OFFICES",
+
         heading1: "Visit Our",
+
         heading2: "Locations.",
+
         description:
           "Find our registered and branch offices on the map and get directions to visit us.",
+
         directions: "Get Directions",
       };
+
+  // ==========================================
+  // ANIMATION
+  // ==========================================
 
   const reveal = (delay = 0) => ({
     initial: reduceMotion
@@ -89,8 +118,10 @@ export default function OfficeLocations() {
     },
 
     transition: {
-      duration: 0.6,
+      duration: reduceMotion ? 0 : 0.6,
+
       delay: reduceMotion ? 0 : delay,
+
       ease: [0.22, 1, 0.36, 1],
     },
   });
@@ -100,55 +131,82 @@ export default function OfficeLocations() {
       id="office-locations"
       className="bg-white py-14 sm:py-16 lg:py-20"
     >
+
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
 
-        {/* SECTION HEADING */}
+        {/* ======================================
+            SECTION HEADING
+        ====================================== */}
 
         <motion.div
           {...reveal()}
           className="mb-8"
         >
+
           <div className="mb-3 flex items-center gap-3">
 
             <span className="h-[2px] w-8 bg-[#EF4444]" />
 
             <span className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-[#006B2E]">
+
               {content.eyebrow}
+
             </span>
 
           </div>
 
-          <h2 className="text-[clamp(1.85rem,2.7vw,2.65rem)] font-extrabold leading-[1.2] tracking-[-0.035em] text-[#17392E]">
+          {/* BILINGUAL HEADING */}
+
+          <h2
+            lang={isMarathi ? "mr" : "en"}
+            className={`text-[clamp(1.85rem,2.7vw,2.65rem)] font-extrabold text-[#17392E] ${
+              isMarathi
+                ? "leading-[1.5] tracking-normal"
+                : "leading-[1.2] tracking-[-0.035em]"
+            }`}
+          >
 
             {content.heading1}{" "}
 
             <span className="text-[#EF4444]">
+
               {content.heading2}
+
             </span>
 
           </h2>
 
           <p className="mt-3 text-[14px] leading-[1.8] text-[#66746B]">
+
             {content.description}
+
           </p>
 
         </motion.div>
 
-        {/* MAPS GRID */}
+        {/* ======================================
+            MAPS GRID
+        ====================================== */}
 
         <div className="grid gap-6 lg:grid-cols-2">
 
           {offices.map((office, index) => {
+
             const Icon = office.Icon;
 
             return (
+
               <motion.article
                 key={office.id}
+
                 {...reveal(index * 0.12)}
+
                 className="overflow-hidden rounded-[17px] border border-[#E1EAE3] bg-[#FAFCFA]"
               >
 
-                {/* OFFICE TITLE */}
+                {/* ==================================
+                    OFFICE TITLE
+                ================================== */}
 
                 <div className="flex items-center gap-3 p-5">
 
@@ -188,7 +246,9 @@ export default function OfficeLocations() {
 
                 </div>
 
-                {/* GOOGLE MAP - EXACT EMBED URL */}
+                {/* ==================================
+                    GOOGLE MAP
+                ================================== */}
 
                 <div className="relative h-[260px] overflow-hidden bg-[#E8EEE8] sm:h-[300px]">
 
@@ -198,26 +258,39 @@ export default function OfficeLocations() {
                         ? office.mrTitle
                         : office.enTitle
                     }
+
                     src={office.mapUrl}
+
                     width="100%"
+
                     height="100%"
+
                     style={{ border: 0 }}
+
                     loading="lazy"
+
                     referrerPolicy="strict-origin-when-cross-origin"
+
                     allowFullScreen
+
                     className="absolute inset-0 h-full w-full"
                   />
 
                 </div>
 
-                {/* GET DIRECTIONS */}
+                {/* ==================================
+                    GET DIRECTIONS
+                ================================== */}
 
                 <div className="flex justify-end border-t border-[#E1EAE3] bg-white px-5 py-4">
 
                   <a
                     href={office.directionsUrl}
+
                     target="_blank"
+
                     rel="noopener noreferrer"
+
                     className="group inline-flex items-center gap-2 text-[12px] font-extrabold text-[#006B2E] transition-colors duration-300 hover:text-[#EF4444]"
                   >
 
@@ -225,6 +298,7 @@ export default function OfficeLocations() {
 
                     <ArrowUpRight
                       size={16}
+
                       className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                     />
 
@@ -233,12 +307,15 @@ export default function OfficeLocations() {
                 </div>
 
               </motion.article>
+
             );
+
           })}
 
         </div>
 
       </div>
+
     </section>
   );
 }
