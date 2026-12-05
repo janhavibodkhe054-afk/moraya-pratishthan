@@ -13,6 +13,12 @@ import {
   HeartHandshake,
 } from "lucide-react";
 
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaWhatsapp,
+} from "react-icons/fa";
+
 import { useLanguage } from "../context/Languagecontext";
 
 /* ==========================================
@@ -28,9 +34,11 @@ const settings = {
   mapQuery: "Pune, Maharashtra, India",
 
   facebook: "",
-  instagram: "",
-  linkedin: "",
-  youtube: "",
+
+  instagram:
+    "https://www.instagram.com/sri_morya_samajik_pratishthan?utm_source=qr&hvrq=NHFuZ2Y2M2J6Z3lu",
+
+  whatsapp: "https://wa.me/918805600369",
 };
 
 /* ==========================================
@@ -66,6 +74,8 @@ const translations = {
     rights: "All rights reserved.",
 
     donate: "Donate Now",
+
+    comingSoon: "Coming Soon",
 
     links: [
       { label: "Home", to: "/" },
@@ -110,6 +120,8 @@ const translations = {
 
     donate: "आता देणगी द्या",
 
+    comingSoon: "लवकरच उपलब्ध",
+
     links: [
       { label: "मुख्यपृष्ठ", to: "/" },
       { label: "आमच्याविषयी", to: "/about" },
@@ -133,87 +145,102 @@ const translations = {
 };
 
 /* ==========================================
-   SOCIAL ICONS
+   SOCIAL MEDIA DATA
 ========================================== */
 
-function SocialIcon({ type }) {
-  const props = {
-    width: 18,
-    height: 18,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.8,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    "aria-hidden": true,
-  };
+const socials = [
+  {
+    name: "Facebook",
+    url: settings.facebook,
+    Icon: FaFacebookF,
+    color: "bg-[#1877F2]",
+    shadow: "hover:shadow-[#1877F2]/30",
+  },
+  {
+    name: "Instagram",
+    url: settings.instagram,
+    Icon: FaInstagram,
+    color:
+      "bg-gradient-to-br from-[#833AB4] via-[#E1306C] to-[#FCAF45]",
+    shadow: "hover:shadow-[#E1306C]/30",
+  },
+  {
+    name: "WhatsApp",
+    url: settings.whatsapp,
+    Icon: FaWhatsapp,
+    color: "bg-[#25D366]",
+    shadow: "hover:shadow-[#25D366]/30",
+  },
+];
 
-  if (type === "facebook") {
-    return (
-      <svg {...props}>
-        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3V2z" />
-      </svg>
-    );
-  }
+/* ==========================================
+   SOCIAL ICONS COMPONENT
+========================================== */
 
-  if (type === "instagram") {
-    return (
-      <svg {...props}>
-        <rect
-          x="2"
-          y="2"
-          width="20"
-          height="20"
-          rx="5"
-        />
+function SocialIcons({ comingSoon }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2.5">
 
-        <circle cx="12" cy="12" r="4" />
+      {socials.map(
+        ({ name, url, Icon, color, shadow }) => {
 
-        <circle
-          cx="18"
-          cy="6"
-          r="1"
-          fill="currentColor"
-          stroke="none"
-        />
-      </svg>
-    );
-  }
+          const className = `
+            group relative flex h-10 w-10
+            shrink-0 items-center justify-center
+            overflow-hidden rounded-xl
+            border border-white/10
+            text-white
+            transition-all duration-300
+            ${color}
+            ${shadow}
+          `;
 
-  if (type === "linkedin") {
-    return (
-      <svg {...props}>
-        <rect
-          x="2"
-          y="2"
-          width="20"
-          height="20"
-          rx="2"
-        />
+          // SHOW ICON EVEN IF LINK IS UNAVAILABLE
 
-        <path d="M7 10v7M7 7v.01M11 17v-7M11 13a3 3 0 0 1 6 0v4" />
-      </svg>
-    );
-  }
+          if (!url?.trim()) {
+            return (
+              <span
+                key={name}
+                title={`${name} - ${comingSoon}`}
+                aria-label={`${name} - ${comingSoon}`}
+                aria-disabled="true"
+                className={`${className} cursor-not-allowed`}
+              >
 
-  if (type === "youtube") {
-    return (
-      <svg {...props}>
-        <rect
-          x="2"
-          y="5"
-          width="20"
-          height="14"
-          rx="4"
-        />
+                <Icon size={18} aria-hidden="true" />
 
-        <path d="m10 9 5 3-5 3V9z" />
-      </svg>
-    );
-  }
+              </span>
+            );
+          }
 
-  return null;
+          return (
+            <a
+              key={name}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={name}
+              title={name}
+              className={`${className} hover:-translate-y-1 hover:scale-105 hover:shadow-lg`}
+            >
+
+              {/* SHINE EFFECT */}
+
+              <span className="pointer-events-none absolute -left-full top-0 h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-all duration-500 group-hover:left-[150%]" />
+
+              <Icon
+                size={19}
+                aria-hidden="true"
+                className="relative z-10"
+              />
+
+            </a>
+          );
+        }
+      )}
+
+    </div>
+  );
 }
 
 /* ==========================================
@@ -221,30 +248,12 @@ function SocialIcon({ type }) {
 ========================================== */
 
 export default function Footer() {
+
   const { language } = useLanguage();
 
   const isMarathi = language === "mr";
 
   const t = translations[isMarathi ? "mr" : "en"];
-
-  const socials = [
-    {
-      type: "facebook",
-      url: settings.facebook,
-    },
-    {
-      type: "instagram",
-      url: settings.instagram,
-    },
-    {
-      type: "linkedin",
-      url: settings.linkedin,
-    },
-    {
-      type: "youtube",
-      url: settings.youtube,
-    },
-  ].filter((social) => social.url.trim());
 
   const mapUrl =
     `https://www.google.com/maps?q=${encodeURIComponent(
@@ -256,7 +265,10 @@ export default function Footer() {
     encodeURIComponent(settings.mapQuery);
 
   return (
-    <footer className="relative isolate overflow-hidden bg-[#19231F] text-white">
+    <footer
+      lang={isMarathi ? "mr" : "en"}
+      className="relative isolate overflow-hidden bg-[#19231F] text-white"
+    >
 
       {/* DECORATIVE BACKGROUND */}
 
@@ -324,13 +336,17 @@ export default function Footer() {
                   {t.brand1}
 
                   <span className="block text-[#FF8585]">
+
                     {t.brand2}
+
                   </span>
 
                 </h2>
 
                 <span className="mt-1 block text-[10px] font-bold tracking-[0.14em] text-white/45">
+
                   {t.established}
+
                 </span>
 
               </div>
@@ -340,37 +356,32 @@ export default function Footer() {
             {/* DESCRIPTION */}
 
             <p className="mt-5 max-w-[330px] text-[14px] leading-[1.8] text-white/60">
+
               {t.description}
+
             </p>
 
-            {/* SOCIAL MEDIA */}
+            {/* ==================================
+                STAY CONNECTED - SOCIAL MEDIA
+            ================================== */}
 
             <div className="mt-5">
 
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.12em] text-white/60">
+              <p
+                className={`mb-3 text-[11px] font-bold text-white/60 ${
+                  isMarathi
+                    ? "leading-relaxed tracking-normal"
+                    : "uppercase tracking-[0.12em]"
+                }`}
+              >
+
                 {t.social}
+
               </p>
 
-              <div className="flex flex-wrap gap-2">
-
-                {socials.map((social) => (
-
-                  <a
-                    key={social.type}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.type}
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] text-white/70 transition-all duration-300 hover:-translate-y-1 hover:border-[#EF4444] hover:bg-[#EF4444] hover:text-white"
-                  >
-
-                    <SocialIcon type={social.type} />
-
-                  </a>
-
-                ))}
-
-              </div>
+              <SocialIcons
+                comingSoon={t.comingSoon}
+              />
 
             </div>
 

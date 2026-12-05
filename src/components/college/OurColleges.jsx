@@ -1,4 +1,3 @@
-
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -97,7 +96,7 @@ export default function OurColleges() {
       amount: 0.15,
     },
     transition: {
-      duration: 0.7,
+      duration: reduceMotion ? 0 : 0.7,
       delay: reduceMotion ? 0 : delay,
       ease: [0.22, 1, 0.36, 1],
     },
@@ -106,6 +105,7 @@ export default function OurColleges() {
   return (
     <section
       id="our-colleges"
+      lang={isMarathi ? "mr" : "en"}
       className="relative overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
     >
       {/* SOFT BACKGROUND ACCENT */}
@@ -205,7 +205,15 @@ export default function OurColleges() {
 
                   <div className="max-w-[720px]">
 
-                    <h3 className="text-[20px] font-extrabold leading-[1.35] tracking-[-0.025em] text-[#17392E] transition-colors duration-300 group-hover:text-[#006B2E] sm:text-[23px]">
+                    {/* COLLEGE NAME - BLUE COLOR */}
+
+                    <h3
+                      className={`text-[20px] font-extrabold text-[#1D4ED8] transition-colors duration-300 group-hover:text-[#1E40AF] sm:text-[23px] ${
+                        isMarathi
+                          ? "leading-[1.6] tracking-normal"
+                          : "leading-[1.35] tracking-[-0.025em]"
+                      }`}
+                    >
                       {item.name}
                     </h3>
 
