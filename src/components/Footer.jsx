@@ -11,6 +11,8 @@ import {
   Phone,
   Navigation,
   HeartHandshake,
+  Download,
+  FileText,
 } from "lucide-react";
 
 import {
@@ -43,6 +45,10 @@ const settings = {
   developerName: "Hashgrid Technologies Pvt. Ltd.",
 
   developerWebsite: "https://www.hashgridtech.com/",
+
+  englishBooklet: "/booklet-english.pdf",
+
+  marathiBooklet: "/booklet-marathi.pdf",
 };
 
 /* ==========================================
@@ -78,6 +84,16 @@ const translations = {
     donate: "Donate Now",
 
     comingSoon: "Coming Soon",
+
+    booklet: "Download Booklet",
+
+    englishBooklet: "English Booklet",
+
+    marathiBooklet: "मराठी माहिती पुस्तिका",
+
+    pdf: "PDF Document",
+
+    download: "Download",
 
     links: [
       { label: "Home", to: "/" },
@@ -121,6 +137,16 @@ const translations = {
     donate: "आता देणगी द्या",
 
     comingSoon: "लवकरच उपलब्ध",
+
+    booklet: "माहिती पुस्तिका डाउनलोड करा",
+
+    englishBooklet: "English Booklet",
+
+    marathiBooklet: "मराठी माहिती पुस्तिका",
+
+    pdf: "PDF दस्तऐवज",
+
+    download: "डाउनलोड करा",
 
     links: [
       { label: "मुख्यपृष्ठ", to: "/" },
@@ -240,6 +266,122 @@ function SocialIcons({ comingSoon }) {
 }
 
 /* ==========================================
+   DOWNLOAD BOOKLET COMPONENT
+========================================== */
+
+function BookletDownloads({ t, isMarathi }) {
+
+  const booklets = [
+    {
+      id: "english",
+      title: t.englishBooklet,
+      url: settings.englishBooklet,
+      filename: "Booklet-English-1.pdf",
+      lang: "en",
+    },
+    {
+      id: "marathi",
+      title: t.marathiBooklet,
+      url: settings.marathiBooklet,
+      filename: "Booklet-Marathi-1.pdf",
+      lang: "mr",
+    },
+  ];
+
+  return (
+    <div className="mt-6 max-w-[350px] border-t border-white/10 pt-5">
+
+      {/* SECTION HEADING */}
+
+      <h3
+        className={`mb-3 flex items-center gap-2 text-[11px] font-bold text-white/70 ${
+          isMarathi
+            ? "leading-relaxed tracking-normal"
+            : "uppercase tracking-[0.12em]"
+        }`}
+      >
+
+        <Download
+          size={14}
+          className="shrink-0 text-[#FF7700]"
+        />
+
+        {t.booklet}
+
+      </h3>
+
+      {/* BOOKLET DOWNLOAD BUTTONS */}
+
+      <div className="grid gap-2.5">
+
+        {booklets.map((booklet) => (
+
+          <a
+            key={booklet.id}
+            href={booklet.url}
+            download={booklet.filename}
+            aria-label={`${t.download}: ${booklet.title}`}
+            title={`${t.download}: ${booklet.title}`}
+            className="group relative flex items-center gap-3 overflow-hidden rounded-xl border border-white/10 bg-white/[0.045] px-3 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FF7700]/50 hover:bg-[#FF7700]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF7700]"
+          >
+
+            {/* FILE ICON */}
+
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#FF7700]/20 bg-[#FF7700]/10 text-[#FF7700] transition-all duration-300 group-hover:bg-[#FF7700] group-hover:text-white">
+
+              <FileText
+                size={19}
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+
+            </div>
+
+            {/* BOOKLET INFORMATION */}
+
+            <div className="min-w-0 flex-1">
+
+              <p
+                lang={booklet.lang}
+                className="text-[12px] font-semibold leading-[1.6] text-white transition-colors duration-300 group-hover:text-[#FFAA55] sm:text-[13px]"
+              >
+
+                {booklet.title}
+
+              </p>
+
+              <span className="mt-0.5 block text-[10px] font-medium text-white/40">
+
+                {t.pdf}
+
+              </span>
+
+            </div>
+
+            {/* DOWNLOAD ICON */}
+
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 text-[#FF7700] transition-all duration-300 group-hover:border-[#FF7700] group-hover:bg-[#FF7700] group-hover:text-white">
+
+              <Download
+                size={16}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:translate-y-0.5"
+              />
+
+            </div>
+
+          </a>
+
+        ))}
+
+      </div>
+
+    </div>
+  );
+}
+
+/* ==========================================
    FOOTER COMPONENT
 ========================================== */
 
@@ -300,7 +442,7 @@ export default function Footer() {
         <div className="grid gap-9 py-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1.05fr] lg:gap-8 lg:py-12">
 
           {/* ==================================
-              BRAND
+              LEFT COLUMN - BRAND & BOOKLETS
           ================================== */}
 
           <motion.div
@@ -369,33 +511,19 @@ export default function Footer() {
             </p>
 
             {/* ==================================
-                STAY CONNECTED - SOCIAL MEDIA
+                DOWNLOAD BOOKLETS
+                ENGLISH & MARATHI
             ================================== */}
 
-            <div className="mt-5">
-
-              <p
-                className={`mb-3 text-[11px] font-bold text-white/60 ${
-                  isMarathi
-                    ? "leading-relaxed tracking-normal"
-                    : "uppercase tracking-[0.12em]"
-                }`}
-              >
-
-                {t.social}
-
-              </p>
-
-              <SocialIcons
-                comingSoon={t.comingSoon}
-              />
-
-            </div>
+            <BookletDownloads
+              t={t}
+              isMarathi={isMarathi}
+            />
 
           </motion.div>
 
           {/* ==================================
-              ALL PAGES
+              MIDDLE COLUMN - ALL PAGES
           ================================== */}
 
           <motion.div
@@ -466,7 +594,8 @@ export default function Footer() {
           </motion.div>
 
           {/* ==================================
-              CONTACT + MAP
+              RIGHT COLUMN
+              CONTACT + MAP + SOCIAL MEDIA
           ================================== */}
 
           <motion.div
@@ -479,6 +608,8 @@ export default function Footer() {
             }}
             className="md:col-span-2 lg:col-span-1"
           >
+
+            {/* CONTACT HEADING */}
 
             <h3 className="mb-5 flex items-center gap-3 text-[15px] font-extrabold">
 
@@ -585,6 +716,31 @@ export default function Footer() {
               <ArrowUpRight size={15} />
 
             </a>
+
+            {/* ==================================
+                STAY CONNECTED
+                SOCIAL MEDIA ICONS
+            ================================== */}
+
+            <div className="mt-5 border-t border-white/10 pt-4">
+
+              <h3
+                className={`mb-3 text-[11px] font-bold text-white/70 ${
+                  isMarathi
+                    ? "leading-relaxed tracking-normal"
+                    : "uppercase tracking-[0.12em]"
+                }`}
+              >
+
+                {t.social}
+
+              </h3>
+
+              <SocialIcons
+                comingSoon={t.comingSoon}
+              />
+
+            </div>
 
           </motion.div>
 
