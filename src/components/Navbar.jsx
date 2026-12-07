@@ -141,7 +141,7 @@ function BrandName({ isMarathi, mobile = false }) {
           : "text-[clamp(10px,3vw,17px)] sm:text-[19px] 2xl:text-[21px]"
       }`}
     >
-      <span className="text-[#EF4444]">
+      <span className="text-[#FF7700]">
         {isMarathi ? "मोरया" : "MORYA"}
       </span>
 

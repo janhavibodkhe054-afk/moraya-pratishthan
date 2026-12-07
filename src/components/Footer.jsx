@@ -39,6 +39,10 @@ const settings = {
     "https://www.instagram.com/sri_morya_samajik_pratishthan?utm_source=qr&hvrq=NHFuZ2Y2M2J6Z3lu",
 
   whatsapp: "https://wa.me/918805600369",
+
+  developerName: "Hashgrid Technologies Pvt. Ltd.",
+
+  developerWebsite: "https://www.hashgridtech.com/",
 };
 
 /* ==========================================
@@ -48,8 +52,6 @@ const settings = {
 const translations = {
   en: {
     brand: "Morya Samajik Pratishthan",
-    brand1: "Morya Samajik",
-    brand2: "Pratishthan",
 
     established: "EST. 1995",
 
@@ -93,8 +95,6 @@ const translations = {
 
   mr: {
     brand: "मोरया सामाजिक प्रतिष्ठान",
-    brand1: "मोरया सामाजिक",
-    brand2: "प्रतिष्ठान",
 
     established: "स्थापना १९९५",
 
@@ -195,8 +195,6 @@ function SocialIcons({ comingSoon }) {
             ${shadow}
           `;
 
-          // SHOW ICON EVEN IF LINK IS UNAVAILABLE
-
           if (!url?.trim()) {
             return (
               <span
@@ -206,9 +204,7 @@ function SocialIcons({ comingSoon }) {
                 aria-disabled="true"
                 className={`${className} cursor-not-allowed`}
               >
-
                 <Icon size={18} aria-hidden="true" />
-
               </span>
             );
           }
@@ -270,7 +266,9 @@ export default function Footer() {
       className="relative isolate overflow-hidden bg-[#19231F] text-white"
     >
 
-      {/* DECORATIVE BACKGROUND */}
+      {/* ======================================
+          DECORATIVE BACKGROUND
+      ====================================== */}
 
       <div className="pointer-events-none absolute inset-0">
 
@@ -295,9 +293,11 @@ export default function Footer() {
 
       <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
 
-        {/* MAIN GRID */}
+        {/* ======================================
+            MAIN GRID
+        ====================================== */}
 
-        <div className="grid gap-9 py-10 md:grid-cols-2 lg:grid-cols-[1fr_1.35fr_1.05fr] lg:gap-12 lg:py-12">
+        <div className="grid gap-9 py-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1.05fr] lg:gap-8 lg:py-12">
 
           {/* ==================================
               BRAND
@@ -308,16 +308,17 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
+            className="min-w-0"
           >
 
             <Link
               to="/"
-              className="flex w-fit items-center gap-3"
+              className="flex w-fit max-w-full items-center gap-2 sm:gap-3"
             >
 
               {/* LOGO */}
 
-              <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-2">
+              <div className="flex h-[50px] w-[50px] shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 sm:h-[60px] sm:w-[60px]">
 
                 <img
                   src={settings.logo}
@@ -327,21 +328,27 @@ export default function Footer() {
 
               </div>
 
-              {/* DYNAMIC BRAND NAME */}
+              {/* ==================================
+                  FULL BRAND NAME
+                  SINGLE LINE - SAFFRON COLOR
+              ================================== */}
 
-              <div>
+              <div className="min-w-0">
 
-                <h2 className="text-[19px] font-black leading-[1.25] sm:text-[21px]">
+                <h2
+                  lang={isMarathi ? "mr" : "en"}
+                  className={`whitespace-nowrap text-[clamp(11px,3.5vw,18px)] font-black text-[#FF7700] lg:text-[14px] xl:text-[17px] 2xl:text-[19px] ${
+                    isMarathi
+                      ? "leading-[1.6] tracking-normal"
+                      : "leading-[1.3] tracking-[-0.025em]"
+                  }`}
+                >
 
-                  {t.brand1}
-
-                  <span className="block text-[#FF8585]">
-
-                    {t.brand2}
-
-                  </span>
+                  {t.brand}
 
                 </h2>
+
+                {/* ESTABLISHED YEAR */}
 
                 <span className="mt-1 block text-[10px] font-bold tracking-[0.14em] text-white/45">
 
@@ -355,7 +362,7 @@ export default function Footer() {
 
             {/* DESCRIPTION */}
 
-            <p className="mt-5 max-w-[330px] text-[14px] leading-[1.8] text-white/60">
+            <p className="mt-5 max-w-[350px] text-[14px] leading-[1.8] text-white/60">
 
               {t.description}
 
@@ -485,7 +492,7 @@ export default function Footer() {
 
             <div className="space-y-3.5">
 
-              {/* DYNAMIC ADDRESS */}
+              {/* ADDRESS */}
 
               <div className="flex items-start gap-3">
 
@@ -583,21 +590,60 @@ export default function Footer() {
 
         </div>
 
-        {/* ==================================
-            COPYRIGHT
-        ================================== */}
+        {/* ======================================
+            BOTTOM FOOTER
+            COPYRIGHT + DEVELOPER CREDIT
+        ====================================== */}
 
-        <div className="flex flex-col gap-3 border-t border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col items-center gap-4 border-t border-white/10 py-5 text-center lg:flex-row lg:justify-between lg:gap-6 lg:text-left">
 
-          {/* DYNAMIC COPYRIGHT */}
+          {/* COPYRIGHT */}
 
-          <p className="text-[12px] text-white/45">
+          <p className="text-[12px] leading-[1.7] text-white/45">
 
-            © {new Date().getFullYear()} {t.brand}. {t.rights}
+            © {new Date().getFullYear()} {t.brand}.{" "}
+            {t.rights}
 
           </p>
 
-          {/* BACK TO TOP */}
+          {/* ==================================
+              DESIGNED BY HASHGRID TECHNOLOGIES
+          ================================== */}
+
+          <div
+            lang="en"
+            className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1 text-[12px]"
+          >
+
+            <span className="text-white/45">
+
+              Designed by
+
+            </span>
+
+            <a
+              href={settings.developerWebsite}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Hashgrid Technologies Pvt. Ltd."
+              className="group inline-flex items-center gap-1 font-semibold text-[#FF7700] transition-colors duration-300 hover:text-[#FFAA55]"
+            >
+
+              {settings.developerName}
+
+              <ArrowUpRight
+                size={13}
+                aria-hidden="true"
+                className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+
+            </a>
+
+          </div>
+
+          {/* ==================================
+              BACK TO TOP
+          ================================== */}
 
           <button
             type="button"
@@ -607,7 +653,7 @@ export default function Footer() {
                 behavior: "smooth",
               })
             }
-            className="group inline-flex w-fit items-center gap-2 text-[12px] font-bold text-white/60 transition-colors hover:text-white"
+            className="group inline-flex w-fit shrink-0 items-center gap-2 text-[12px] font-bold text-white/60 transition-colors hover:text-white"
           >
 
             {t.top}
