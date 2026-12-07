@@ -46,9 +46,8 @@ const settings = {
 
   developerWebsite: "https://www.hashgridtech.com/",
 
-  englishBooklet: "/booklet-english.pdf",
-
-  marathiBooklet: "/booklet-marathi.pdf",
+ englishBooklet: "/Booklet-English-1.pdf",
+marathiBooklet: "/Booklet-Marathi-1.pdf",
 };
 
 /* ==========================================
